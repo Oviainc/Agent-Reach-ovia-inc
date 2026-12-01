@@ -1,3 +1,137 @@
+# Ovia Inc — Agent Reach (fork of Panniantong/Agent-Reach)
+
+<img src="docs/assets/logo-1.png" alt="Ovia Inc — logo image from the upstream project assets for Agent Reach" width="180"/>
+
+We maintain this fork of [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach), a Python command-line tool that gives an AI agent read and search access across the internet in one install, with no API fees charged by the tool itself. Upstream credit: Panniantong and contributors. Licence: MIT (see LICENSE in this repository).
+
+**Our main site:** https://oviainc.github.io/ai-services/
+
+**Upstream repository:** https://github.com/Panniantong/Agent-Reach
+
+## What this is
+
+Agent Reach addresses a plain gap: an agent can write code, edit documents, and manage a project, yet reading a video transcript, searching a discussion forum, or opening a login-gated social post can each require a separate paid API, a separate tool, and a separate configuration. Agent Reach packages that reach as one CLI with one install instruction and a built-in health check.
+
+At the fork point, the supported channels cover the open web and RSS feeds, YouTube subtitle extraction and video search, full-web semantic search, GitHub public repositories and search, Twitter / X reading, Bilibili search and video detail, Reddit search and reading after configuration, Facebook and Instagram through a browser session after configuration, XiaoHongShu search and reading after configuration, LinkedIn public pages, Boss Zhipin job search and job-description full text, V2EX posts, Xueqiu market and discussion reading, and Xiaoyuzhou podcast transcription. Several channels work with no configuration; the gated channels unlock after a guided setup step described in the upstream documentation.
+
+The design underneath is routing, not a single scraper. Each platform is an ordered list of backends, a preferred route plus fallbacks, so when one access path stops working upstream can switch the next route in without a change at the point of use. The `agent-reach doctor` command reports which channels are reachable, which are not, and how to repair each one. Cookies stay on the local machine, and the package also ships an MCP server integration and skill files with task references for search, social, video, web, development, finance, and career work. The code requires Python 3.10 or newer.
+
+## Story
+
+Upstream opened the project under Panniantong on February 24, 2026, around a one-line proposition: give an agent eyes across the whole internet, through one CLI and no API fees. The project grew quickly in public, adding channels platform by platform and hardening each channel with fallback backends as platform access rules changed. By the fork point the channel set already spanned Western and Chinese platforms side by side, from YouTube, Reddit, and GitHub to Bilibili, XiaoHongShu, V2EX, Xueqiu, and Boss Zhipin, a breadth few single tools attempt.
+
+We forked the project into the Oviainc collection on September 21, 2026, at the September 15, 2026 upstream snapshot. The fork sits in our collection in the knowledge and research group. Where the harness forks run agents and the data-access forks connect agents to databases, Agent Reach is the outward-facing read layer: the part that lets an agent go and look at what the public internet is actually saying before work begins.
+
+What we evaluate here is agent research reach end to end: how the preferred-plus-fallback backend routing holds up as platforms change access rules, how far the no-API-fee claim carries across the channel set in practice, how useful the doctor diagnostic is when a channel breaks, how the local-only cookie shape fits privacy expectations, and how the MCP and skill packaging fit beside the other tool layers in the collection. Channel breadth is also the risk we evaluate: every added platform is a maintenance surface, so breadth and reliability are weighed together, never breadth alone.
+
+After the fork point, upstream continued at pace, with 157 further commits through November 8, 2026, including fixes to Reddit, LinkedIn, and Instagram reading. That movement makes a sync a deliberate step, recorded in the sync section below, rather than a routine merge on this pass.
+
+Where the project fits our work:
+
+- **AI agents**: an agent that cannot read the internet works from memory alone. A single, health-checked reach layer gives research, checking, and monitoring tasks a dependable input across many platforms at once.
+- **Context engineering**: reach is context supply. Which sources an agent can pull, in what form, and with what fallback when the first route fails decides the quality of the context a task starts from, before any model reasoning begins.
+- **Business intelligence and data**: product reaction on social platforms, discussion-forum reports, video tutorials, job postings, and market discussion are primary sources for BI work. One CLI across those sources is the intake shape we evaluate for research and reporting.
+- **Virtual production**: video platforms are part of the production research shelf: reading tutorials, transcripts, and published work on YouTube and Bilibili supports production learning and review beside the generation and capture forks.
+
+## Modifications by Ovia Inc
+
+Documentation only. Upstream code and content are unchanged from the fork point, except for documentation notes added in November 2026: a modification reference on November 4, 2026, replaced by this expanded treatment (Ovia section, story, and picture) on November 15, 2026. Where a later commit in this repository says otherwise, that commit governs.
+
+## Sync status
+
+Synced to upstream on November 30, 2026. This fork was taken on September 21, 2026 at the September 15, 2026 upstream snapshot (upstream commit a19a171, the Boss Zhipin channel addition) and carried documentation commits of our own from November 2026 (a modification reference on November 4, 2026, replaced and expanded on November 15, 2026). Upstream moved ahead by 162 commits after the fork point. On November 30, 2026 the fork was synced to upstream Panniantong/Agent-Reach by merging the upstream main branch, and the fork now stands at 0 behind upstream. The Ovia header above was preserved through the sync and re-applied on top of the current upstream README, so the upstream README below is the current upstream version, not the fork-point version.
+
+## Related repositories
+
+- [ai-services](https://github.com/Oviainc/ai-services): our flagship site: AI agents, machine learning in production, and AI products for business
+- [mcp-toolbox-ovia-inc](https://github.com/Oviainc/mcp-toolbox-ovia-inc): the data-access layer of the collection: databases for agents, where Agent Reach covers the public internet for agents
+- [agents-cli-ovia-inc-studio-labs](https://github.com/Oviainc/agents-cli-ovia-inc-studio-labs): the agent lifecycle tooling in the collection, beside the reach layer evaluated here
+- [artificial-intelligence](https://github.com/Oviainc/artificial-intelligence): our learning and reference hub, with guides across agents, context engineering, data, and virtual production
+
+## Working with us
+
+Start from our site: https://oviainc.github.io/ai-services/, the contact form there is the fastest way to reach us.
+
+## Licence
+
+MIT: see LICENSE in this repository. Upstream credit remains with Panniantong and the upstream contributors.
+
+---
+
+Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
+
+## Languages
+
+The OVIA header in French and Spanish follows; the upstream body below stands in its original English.
+
+### OVIA en français
+
+# Ovia Inc — Agent Reach (bifurcation de Panniantong/Agent-Reach)
+
+Nous maintenons cette bifurcation de [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach), un outil en ligne de commande Python qui donne à un agent IA un accès de lecture et de recherche à travers Internet en une seule installation, sans frais d'API facturés par l'outil lui-même. Crédit en amont : Panniantong et les contributeurs. Licence : MIT (voir LICENSE dans ce dépôt).
+
+**Notre site principal :** https://oviainc.github.io/ai-services/
+
+**Dépôt en amont :** https://github.com/Panniantong/Agent-Reach
+
+#### Ce que c'est
+
+Agent Reach répond à un vide simple : un agent peut écrire du code, modifier des documents et gérer un projet, et pourtant lire la transcription d'une vidéo, chercher dans un forum de discussion ou ouvrir une publication sociale protégée par une connexion peut exiger chaque fois une API payante distincte, un outil distinct et une configuration distincte. Agent Reach empaquette cette portée en une seule CLI, avec une seule instruction d'installation et un bilan de santé intégré.
+
+Au point de bifurcation, les canaux pris en charge couvrent le Web ouvert et les flux RSS, l'extraction de sous-titres YouTube et la recherche vidéo, la recherche sémantique sur tout le Web, les dépôts publics GitHub et leur recherche, la lecture de Twitter / X, la recherche et le détail vidéo Bilibili, la recherche et la lecture Reddit après configuration, Facebook et Instagram par une session de navigateur après configuration, la recherche et la lecture XiaoHongShu après configuration, les pages publiques LinkedIn, la recherche d'emplois et le texte complet des descriptions de poste sur Boss Zhipin, les publications V2EX, la lecture des marchés et discussions Xueqiu, et la transcription des balados Xiaoyuzhou. Plusieurs canaux fonctionnent sans aucune configuration; les canaux protégés se débloquent après une étape de configuration guidée décrite dans la documentation en amont.
+
+Le principe sous-jacent est le routage, et non un seul extracteur. Chaque plateforme est une liste ordonnée de dorsales, une route préférée plus des solutions de repli, de sorte que lorsqu'une voie d'accès cesse de fonctionner, l'amont peut activer la route suivante sans changement au point d'utilisation. La commande `agent-reach doctor` signale quels canaux sont joignables, lesquels ne le sont pas, et comment réparer chacun. Les témoins restent sur la machine locale, et le paquet livre aussi une intégration de serveur MCP et des fichiers de compétences avec des références de tâches pour la recherche, le social, la vidéo, le Web, le développement, la finance et la carrière. Le code exige Python 3.10 ou plus récent.
+
+#### Récit
+
+L'amont a ouvert le projet sous Panniantong le 24 février 2026, autour d'une proposition en une phrase : donner à un agent des yeux sur tout l'Internet, par une seule CLI et sans frais d'API. Le projet a grandi vite en public, ajoutant les canaux plateforme par plateforme et durcissant chaque canal avec des dorsales de repli à mesure que les règles d'accès des plateformes changeaient. Au point de bifurcation, l'ensemble des canaux couvrait déjà les plateformes occidentales et chinoises côte à côte, de YouTube, Reddit et GitHub à Bilibili, XiaoHongShu, V2EX, Xueqiu et Boss Zhipin, une ampleur que peu d'outils uniques tentent.
+
+Nous avons bifurqué le projet dans la collection Oviainc le 21 septembre 2026, à l'instantané en amont du 15 septembre 2026. La bifurcation siège dans notre collection, dans le groupe connaissances et recherche. Là où les bifurcations de harnais font tourner les agents et où les bifurcations d'accès aux données relient les agents aux bases de données, Agent Reach est la couche de lecture tournée vers l'extérieur : la partie qui permet à un agent d'aller voir ce que l'Internet public dit réellement avant que le travail commence.
+
+Ce que nous évaluons ici, c'est la portée de recherche des agents de bout en bout : comment le routage route préférée plus repli tient à mesure que les plateformes changent leurs règles d'accès, jusqu'où l'affirmation d'absence de frais d'API se vérifie dans la pratique sur l'ensemble des canaux, l'utilité du diagnostic doctor quand un canal se brise, l'adéquation de la forme témoins locaux seulement aux attentes de confidentialité, et l'adéquation de l'empaquetage MCP et compétences à côté des autres couches d'outils de la collection. L'ampleur des canaux est aussi le risque que nous évaluons : chaque plateforme ajoutée est une surface d'entretien, donc l'ampleur et la fiabilité se pèsent ensemble, jamais l'ampleur seule.
+
+Là où le projet s'insère dans notre travail :
+
+- **Agents IA :** un agent qui ne peut pas lire Internet travaille de mémoire seulement. Une couche de portée unique et vérifiée par bilan de santé donne aux tâches de recherche, de vérification et de surveillance un intrant fiable sur de nombreuses plateformes à la fois.
+- **Ingénierie de contexte :** la portée est l'approvisionnement en contexte. Quelles sources un agent peut tirer, sous quelle forme, et avec quel repli quand la première route échoue décide de la qualité du contexte avec lequel une tâche commence, avant tout raisonnement du modèle.
+- **Intelligence d'affaires et données :** la réaction aux produits sur les plateformes sociales, les rapports des forums de discussion, les tutoriels vidéo, les offres d'emploi et les discussions de marché sont des sources primaires pour le travail d'intelligence d'affaires. Une seule CLI sur ces sources est la forme d'admission que nous évaluons pour la recherche et les rapports.
+- **Production virtuelle :** les plateformes vidéo font partie de l'étagère de recherche en production : lire les tutoriels, les transcriptions et les œuvres publiées sur YouTube et Bilibili soutient l'apprentissage et l'examen en production, à côté des bifurcations de génération et de capture.
+
+### OVIA en español
+
+# Ovia Inc — Agent Reach (bifurcación de Panniantong/Agent-Reach)
+
+Mantenemos esta bifurcación de [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach), una herramienta de línea de comandos en Python que da a un agente de IA acceso de lectura y búsqueda en todo Internet con una sola instalación, sin tarifas de API cobradas por la propia herramienta. Crédito original: Panniantong y los colaboradores. Licencia: MIT (ver LICENSE en este repositorio).
+
+**Nuestro sitio principal:** https://oviainc.github.io/ai-services/
+
+**Repositorio original:** https://github.com/Panniantong/Agent-Reach
+
+#### Qué es esto
+
+Agent Reach responde a un vacío sencillo: un agente puede escribir código, editar documentos y gestionar un proyecto, y sin embargo leer la transcripción de un video, buscar en un foro de discusión o abrir una publicación social protegida por inicio de sesión puede requerir cada vez una API de pago distinta, una herramienta distinta y una configuración distinta. Agent Reach empaqueta ese alcance en una sola CLI, con una sola instrucción de instalación y una comprobación de estado integrada.
+
+En el punto de bifurcación, los canales admitidos cubren la web abierta y los canales RSS, la extracción de subtítulos de YouTube y la búsqueda de videos, la búsqueda semántica en toda la web, los repositorios públicos de GitHub y su búsqueda, la lectura de Twitter / X, la búsqueda y el detalle de videos de Bilibili, la búsqueda y lectura de Reddit tras la configuración, Facebook e Instagram mediante una sesión de navegador tras la configuración, la búsqueda y lectura de XiaoHongShu tras la configuración, las páginas públicas de LinkedIn, la búsqueda de empleo y el texto completo de las descripciones de puestos en Boss Zhipin, las publicaciones de V2EX, la lectura de mercado y debates de Xueqiu, y la transcripción de pódcast de Xiaoyuzhou. Varios canales funcionan sin configuración alguna; los canales protegidos se desbloquean tras un paso de configuración guiado descrito en la documentación original.
+
+El diseño subyacente es el enrutamiento, no un único extractor. Cada plataforma es una lista ordenada de respaldos, una ruta preferida más alternativas, de modo que cuando una vía de acceso deja de funcionar, el proyecto original puede activar la ruta siguiente sin cambios en el punto de uso. El comando `agent-reach doctor` informa qué canales están accesibles, cuáles no, y cómo reparar cada uno. Las cookies permanecen en la máquina local, y el paquete también incluye una integración de servidor MCP y archivos de habilidades con referencias de tareas para búsqueda, redes sociales, video, web, desarrollo, finanzas y empleo. El código requiere Python 3.10 o posterior.
+
+#### Historia
+
+El proyecto original se abrió bajo Panniantong el 24 de febrero de 2026, en torno a una propuesta de una frase: dar a un agente ojos en todo Internet, mediante una sola CLI y sin tarifas de API. El proyecto creció rápido en público, añadiendo canales plataforma a plataforma y reforzando cada canal con respaldos alternativos a medida que cambiaban las reglas de acceso de las plataformas. En el punto de bifurcación, el conjunto de canales ya abarcaba plataformas occidentales y chinas lado a lado, desde YouTube, Reddit y GitHub hasta Bilibili, XiaoHongShu, V2EX, Xueqiu y Boss Zhipin, una amplitud que pocas herramientas únicas intentan.
+
+Bifurcamos el proyecto dentro de la colección Oviainc el 21 de septiembre de 2026, en la instantánea original del 15 de septiembre de 2026. La bifurcación está en nuestra colección, en el grupo de conocimiento e investigación. Donde las bifurcaciones de arnés ejecutan agentes y las bifurcaciones de acceso a datos conectan agentes con bases de datos, Agent Reach es la capa de lectura orientada al exterior: la parte que permite a un agente ir a ver lo que el Internet público está diciendo en realidad antes de que empiece el trabajo.
+
+Lo que evaluamos aquí es el alcance de investigación de los agentes de principio a fin: cómo se mantiene el enrutamiento de ruta preferida más alternativa a medida que las plataformas cambian las reglas de acceso, hasta dónde llega en la práctica la afirmación de ausencia de tarifas de API en todo el conjunto de canales, qué tan útil es el diagnóstico doctor cuando un canal se rompe, cómo encaja la forma de cookies solo locales con las expectativas de privacidad, y cómo encaja el empaquetado MCP y de habilidades junto a las demás capas de herramientas de la colección. La amplitud de canales es también el riesgo que evaluamos: cada plataforma añadida es una superficie de mantenimiento, así que amplitud y fiabilidad se pesan juntas, nunca la amplitud sola.
+
+Dónde encaja el proyecto en nuestro trabajo:
+
+- **Agentes de IA:** un agente que no puede leer Internet trabaja solo de memoria. Una capa de alcance única y con comprobación de estado da a las tareas de investigación, verificación y monitoreo una entrada confiable en muchas plataformas a la vez.
+- **Ingeniería de contexto:** el alcance es suministro de contexto. Qué fuentes puede obtener un agente, en qué forma y con qué alternativa cuando falla la primera ruta decide la calidad del contexto con el que empieza una tarea, antes de cualquier razonamiento del modelo.
+- **Inteligencia de negocios y datos:** la reacción a los productos en plataformas sociales, los informes de foros de discusión, los tutoriales en video, las ofertas de empleo y los debates de mercado son fuentes primarias para el trabajo de inteligencia de negocios. Una sola CLI sobre esas fuentes es la forma de entrada que evaluamos para investigación e informes.
+- **Producción virtual:** las plataformas de video forman parte del estante de investigación de producción: leer tutoriales, transcripciones y obras publicadas en YouTube y Bilibili apoya el aprendizaje y la revisión de producción, junto a las bifurcaciones de generación y captura.
+
+---
+
 
 <h1 align="center">👁️ Agent Reach</h1>
 
