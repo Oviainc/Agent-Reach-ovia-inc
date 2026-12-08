@@ -367,9 +367,9 @@ Agent Reach 没有官方代币、币、投资产品、领取手续费活动、�
 
 ## 友情链接
 
-[Agent Skills Hub](https://agentskillshub.top/) — 找 Claude 技能和 MCP 服务器，不用猜哪个安全：133,000+ 个条目全部安全分级、质量评分，每 8 小时刷新。
+[Agent Skills Hub](https://agentskillshub.top/), 找 Claude 技能和 MCP 服务器，不用猜哪个安全：133,000+ 个条目全部安全分级、质量评分，每 8 小时刷新。
 
-[AtomGit 镜像](https://atomgit.com/qq_51337814/Agent-Reach) — Agent Reach 的 AtomGit 同步镜像，便于国内访问与克隆。
+[AtomGit 镜像](https://atomgit.com/qq_51337814/Agent-Reach), Agent Reach 的 AtomGit 同步镜像，便于国内访问与克隆。
 
 ## Star History
 
