@@ -58,8 +58,6 @@ MIT: see LICENSE in this repository. Upstream credit remains with Panniantong an
 
 ---
 
-Ovia Inc — Artificial Intelligence & Context Engineering. Based in Canada, working wherever the work is.
-
 ## Languages
 
 The OVIA header in French and Spanish follows; the upstream body below stands in its original English.
